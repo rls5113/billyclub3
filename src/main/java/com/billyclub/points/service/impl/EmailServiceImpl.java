@@ -60,7 +60,7 @@ public class EmailServiceImpl implements EmailService {
         if(!StringUtils.equals("stuartrl@comcast.net",recipientEmail)) {
             message.setBcc("stuartrl@comcast.net");
         }
-        final String content = this.templateEngine.process("email-forgot-password",ctx);
+        final String content = this.templateEngine.process("email-dont-forget",ctx);
         message.setText(content,true);
         this.mailSender.send(mimeMessage);
     }
@@ -191,6 +191,7 @@ public class EmailServiceImpl implements EmailService {
         final Context ctx = new Context(locale);
         ctx.setVariable("eventDate", params.get("eventDate"));
         ctx.setVariable("link", params.get("link"));
+        ctx.setVariable("eventStatus", params.get("eventStatus"));
 
         final MimeMessage mimeMessage = this.mailSender.createMimeMessage();
         final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, "UTF-8");

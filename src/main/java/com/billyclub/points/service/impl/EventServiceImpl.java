@@ -275,9 +275,11 @@ public class EventServiceImpl implements EventService {
                 .filter(p -> !p.getIsWaiting() && !(p.getQuota() == 0))
                 .collect(Collectors.toList());
 
-        double money = (event.getCustomTeamMoney() != null) ? event.getCustomTeamMoney() : eventPlayers.size() * 5;
-        double teammoney = money / winners.size();
-        results.add("Total money: $"+String.format("%.2f", money)+"    Team money is $"+String.format("%.2f", teammoney)+"    each person: $"+ String.format("%.2f", teammoney/2));
+        double money = eventPlayers.size() * 10;
+        double teammoney = money / 2;
+        teammoney = eventPlayers.size() % 2 == 0 ? teammoney : teammoney - 5;
+        results.add("Total money: $"+String.format("%.2f", money));
+        results.add(" Team money is $"+String.format("%.2f", teammoney)+"    each person: $"+ String.format("%.2f", teammoney/2));
 
 
         List<String> names = winners.stream().map(p->p.getName()).collect(Collectors.toList());
@@ -587,6 +589,8 @@ public class EventServiceImpl implements EventService {
                 .filter(p -> !p.getIsWaiting() && !(p.getQuota() == 0) && !p.getIsWithdrawal())
                 .collect(Collectors.toList());
 
+        int teamMoneyBack = 0;
+
         if(!eventPlayers.isEmpty()) {
             List<Player> losers = this.getsMoneyBack(eventPlayers);
             if (!losers.isEmpty()) {
@@ -595,7 +599,7 @@ public class EventServiceImpl implements EventService {
                 if (losers.size() > 1) {
                     List<String> names = losers.stream().map(p -> p.getName()).collect(Collectors.toList());
                     moneyBackList.add("Tied for worst score: " + names.toString());
-                    for (int i = 0; i < 3; i++) {
+                    for (int i = 0; i < 4; i++) {
                         Collections.shuffle(losers);
                     }
                 }

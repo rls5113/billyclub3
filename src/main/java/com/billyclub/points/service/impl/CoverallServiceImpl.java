@@ -51,19 +51,19 @@ public class CoverallServiceImpl implements CoverallService {
                     .collect(Collectors.toList());
             System.out.println(playersInCoverall.toString());
             //add $1 for each Player
-            List<CoverallPlayer> playersAnte = coverall.getPlayers().stream()
-                    .filter(cp -> (!cp.getIsFirstPlay()) && event.getPlayers().stream().anyMatch(ep -> ep.getName().equals(cp.getName())))
-                    .collect(Collectors.toList());
-            System.out.println("ante size" + playersAnte.size());
-            coverall.setMoney(coverall.getMoney() + playersAnte.size());
-
-            List<CoverallPlayer> playersFirstPlay = coverall.getPlayers().stream()
-                    .filter(cp -> (cp.getIsFirstPlay()) && event.getPlayers().stream().anyMatch(ep -> ep.getName().equals(cp.getName())))
-                    .collect(Collectors.toList());
-            for(CoverallPlayer cp : playersFirstPlay){
-                cp.setIsFirstPlay(Boolean.FALSE);
-            }
-            System.out.println("ante size" + playersAnte.size());
+//            List<CoverallPlayer> playersAnte = coverall.getPlayers().stream()
+//                    .filter(cp -> (!cp.getIsFirstPlay()) && event.getPlayers().stream().anyMatch(ep -> ep.getName().equals(cp.getName())))
+//                    .collect(Collectors.toList());
+//            System.out.println("ante size" + playersAnte.size());
+//            coverall.setMoney(coverall.getMoney() + playersAnte.size());
+//
+//            List<CoverallPlayer> playersFirstPlay = coverall.getPlayers().stream()
+//                    .filter(cp -> (cp.getIsFirstPlay()) && event.getPlayers().stream().anyMatch(ep -> ep.getName().equals(cp.getName())))
+//                    .collect(Collectors.toList());
+//            for(CoverallPlayer cp : playersFirstPlay){
+//                cp.setIsFirstPlay(Boolean.FALSE);
+//            }
+//            System.out.println("ante size" + playersAnte.size());
 
             List<Hole> newHoles = new ArrayList<>();
 
@@ -126,7 +126,7 @@ public class CoverallServiceImpl implements CoverallService {
 
             }
 
-            coverall.getEvents().add(event);
+//            coverall.getEvents().add(event);
             event.getCoveralls().add(coverall);
             repository.save(coverall);
         }

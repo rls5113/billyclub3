@@ -45,6 +45,14 @@
      background-color: #ffffff;
      border: black 1px dashed;
  }
+ .reset-player {
+    visibility: hidden;
+     /*margin: 4px;*/
+     /*padding: 4px;*/
+     /*font-weight: bold;*/
+     /*background-color: #ffffff;*/
+     /*border: red 2px dashed;*/
+ }
  .team {
      margin: 10px;
      padding: 10px;
@@ -87,10 +95,12 @@
                     <div class="playerPanel row">
                         <div class="col-3 bg-primary-subtle playerPanel" id="playerlist">
                             <div  th:each="player : ${playerList}">
-                                <div th:attr="data-total=${player.total}"
+                                <div th:attr=" data-total=${player.total}"
                                      th:id="${#ids.seq('player')}"
-                                     class="drag-player rounded-3 ui-widget-content"
-                                     th:text="${player.name} + '   ( '+ ${player.total}+' )'"></div>
+                                     class="drag-player rounded-3 ui-widget-content btn btn-danger"
+                                     th:text="${player.name} + '   ( '+ ${player.total}+' ) '">
+                                </div>
+
                             </div>
                         </div>
                         <div class="col-9 bg-primary-subtle" id="teamlist">
@@ -100,11 +110,19 @@
                                     <div class="col-3">
                                         <img th:src="@{'/assets/'+${cards[teamStat.index]}}" height="80px" />
                                     </div>
-                                    <div class="col-6" >
+                                    <div class="col-5" >
                                         <div th:id="p1" class="col-12 drop-player rounded-3">player 1 drop</div>
                                         <div th:id="p2" class="col-12 drop-player rounded-3">player 2 drop</div>
                                     </div>
-                                    <div class="col-3 dragging team-total" th:field="*{teams[__${teamStat.index}__].score}">0</div>
+                                    <div class="col-2" >
+                                        <div th:id="p1b" class="rounded-3">
+                                            <a class="btn btn-primary text-light reset-player" th:href="@{#}" >RESET</a>
+                                        </div>
+                                        <div th:id="p2b" class="rounded-3">
+                                            <a class="btn btn-primary text-light reset-player" th:href="@{#}" >RESET</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-2 dragging team-total" th:field="*{teams[__${teamStat.index}__].score}">0</div>
 <!--                                    <input type="text"  th:field="*{{teams[__${teamStat.index}__]}}"/>-->
                                     <input type="hidden"  th:field="*{teams[__${teamStat.index}__].name}"/>
                                     <input type="hidden"  th:field="*{teams[__${teamStat.index}__].team}"  required/>
@@ -155,7 +173,7 @@
                 connectToSortable: '.row',
 
                 start: function (event, ui){
-                    // alert("i am started    ui = "+ui.value);
+                    console.log("started dragging    ui = "+ui.value);
                     $(this).addClass('dragging');
                     dragged = $(this);
 
@@ -180,35 +198,36 @@
                     let playerText = ui.draggable.html();
                     $(this).html(playerText);
                     let dropid = event.target.id;
-                    // console.log("dragid: "+dragid);
-                    // console.log("playerText: "+playerText);
-                    // console.log("dropid: "+dropid);
+                    console.log("dragid: "+dragid);
+                    console.log("playerText: "+playerText);
+                    console.log("dropid: "+dropid);
                     // debugger;
                     var playertotal = ui.draggable.data('total');
                     let team = '#'+$(this).parent().parent().attr('id');
                     // let teamDiv = $(this).parent().parent();
-                    // console.log('team: '+team);
-                    let idx = team.charAt(2) -1;
+                    console.log('team: '+team);
+                    let idx = team.substring(2) -1;
                     let teamObj = teamsModel[idx];
 
-                    // console.log('idx: '+idx);
+                    console.log('idx: '+idx);
+                    // console.log('idx1: '+idx1);
                     // console.log('teamObj: '+teamObj);
                     // console.log('teamDiv: '+teamDiv);
                     let teamscore = $(this).parent().parent().data('score');
 
                     $(this).parent().parent().data('score', playertotal + teamscore);
                     // $(this).parent().parent().attr('data-score', playertotal + teamscore);
-                    $(this).parent().parent().children().slice(2).html(playertotal + teamscore);
+                    $(this).parent().parent().children().slice(3).html(playertotal + teamscore);
 
 
-                    // console.log('model obj: '+ JSON.stringify(teamObj));
+                    console.log('model obj: '+ JSON.stringify(teamObj));
                     teamObj.score = playertotal + teamscore;
                     teamObj.team.push(playerText);
-                    // console.log('model obj: '+ JSON.stringify(teamObj));
-                    $(this).parent().parent().children().slice(3).val(teamObj.name);
-                    $(this).parent().parent().children().slice(4).val(teamObj.team);
-                    $(this).parent().parent().children().slice(5).val(teamObj.score);
-                    // console.log(JSON.stringify(teamsModel));
+                    console.log('model obj: '+ JSON.stringify(teamObj));
+                    $(this).parent().parent().children().slice(4).val(teamObj.name);
+                    $(this).parent().parent().children().slice(5).val(teamObj.team);
+                    $(this).parent().parent().children().slice(6).val(teamObj.score);
+                    console.log(JSON.stringify(teamsModel));
 
                     $(dragid).hide();
 
@@ -229,6 +248,37 @@
                     form.submit();
                 }
             });
+        $(document).on("click",".reset-player", function(){
+
+            console.log("reset player CLICKED");
+            //get team
+            let teamId = $(this).parent().parent().parent().attr('id');
+            // let teamDiv = $(this).parent().parent();
+            console.log('teamId: '+teamId);
+            //get team
+            let teamObj = $('#'+teamId);
+            console.log('teamObj: '+JSON.stringify(teamObj));
+           // console.log('teamObj.name: '+teamObj.name);
+           // console.log('teamObj.team: '+teamObj.team);
+           // console.log('teamObj.score: '+teamObj.score);
+            // let teamObj = teamsModel[idx];
+
+            //get player
+            let player = $(this).parent().parent().data('player');
+            //remove player from team obj
+            //remove player score from team total
+            //change classes; remove dropped and add draggable
+            //put player back in list
+
+            // let teamDiv = $(this).parent().parent();
+            console.log('after  team: '+team);
+            // $('.modal-postscore-row').toggle(true);
+            // var playerid = $(this).data('player-id');
+            // console.log('postscore->  player-id: '+playerid);
+            // $('.modal-postscore-row form')
+            //     .filter(':not(form[action$='+playerid+'])')
+            //     .parent().toggle(false);
+        });
 
     });
 

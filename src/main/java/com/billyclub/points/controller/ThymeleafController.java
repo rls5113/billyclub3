@@ -70,7 +70,7 @@ public class ThymeleafController {
 
         model.addAttribute("loginUser", getLoggedInUser());
         Event event = eventService.findById(id);
-        if(event.isDayOf() && (event.getStatus()==EventStatus.OPEN || event.getStatus()==EventStatus.PREPAID)){
+        if(event.isDayOf() && (event.getStatus()==EventStatus.OPEN || event.getStatus()==EventStatus.PREPAID) && !(event.getStatus()==EventStatus.CANCELED || event.getStatus()==EventStatus.RAIN_DELAY)){
             event = changeEventStatus(id, EventStatus.STARTED);
         }
         model.addAttribute("event", eventService.toDto(event));

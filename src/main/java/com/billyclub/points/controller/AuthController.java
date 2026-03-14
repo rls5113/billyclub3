@@ -60,7 +60,7 @@ public class AuthController {
     }
 
     // handler method to handle user registration request
-    @GetMapping("/register")
+    @GetMapping("/rgister")
     public String showRegistrationForm(Model model){
         UserDto user = new UserDto();
         model.addAttribute("user", user);
@@ -68,7 +68,7 @@ public class AuthController {
     }
 
     // handler method to handle register user form submit request
-    @PostMapping("/register/save")
+    @PostMapping("/rgister/save")
     public String registration(@Valid @ModelAttribute("user") UserDto user,
                                BindingResult result,
                                HttpServletRequest request,
@@ -138,11 +138,11 @@ public class AuthController {
         return "redirect:/login?success";
     }
 
-    @GetMapping("/forgot-password")
+    @GetMapping("/dont-forget")
     public String showForgotPasswordForm() {
-        return "forgot-password";
+        return "dont-forget";
     }
-    @PostMapping("/forgot-password")
+    @PostMapping("/dont-forget")
     public String postForgotPassword(HttpServletRequest request, Model model) {
         log.info("Forgot Password: enter");
         String email = request.getParameter("email");
@@ -151,20 +151,20 @@ public class AuthController {
             User user = userService.updateResetPasswordToken(token,email);
             //generate pw reset link
             String link = ServletUtility.getSiteURL(request)+"/reset-password?token="+ token;
-            link = link.replace("forgot-password/","");
+            link = link.replace("dont-forget/","");
             //send email
             sendForgotPasswordEmail(user.getName(), email, link, request.getLocale());
         } catch (ResourceNotFoundException e) {
             model.addAttribute("error",e.getMessage());
             log.error("Forgot Email failed, resource not found. "+ e.getStackTrace());
-            return "forgot-password";
+            return "dont-forget";
         } catch (MessagingException | UnsupportedEncodingException e) {
             log.error("Forgot Email failed. MessagingException " + e.getStackTrace());
             model.addAttribute("error","Error while sending email" + e.getMessage());
-            return "redirect:/forgot-password?error";
+            return "redirect:/dont-forget?error";
         }
         log.info("Forgot Password: email sent, part 1 completed");
-        return "redirect:/forgot-password?success";
+        return "redirect:/dont-forget?success";
     }
 
     private void sendForgotPasswordEmail(String name, String email, String link, Locale locale) throws MessagingException, UnsupportedEncodingException {

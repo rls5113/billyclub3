@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Data
-@ToString
+//@ToString
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
