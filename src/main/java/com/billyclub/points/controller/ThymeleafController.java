@@ -224,6 +224,18 @@ public class ThymeleafController {
         return "redirect:/events/" + event.getId();
     }
 
+    @GetMapping("/events/{eventId}/toggleWalker/{playerId}")
+//    @Transactional
+    public String toggleWalker(@PathVariable("eventId") Long eventId,
+                                   @PathVariable("playerId") Long playerId ) {
+        log.info("toggle walker for ("+eventId+"): enter playerId "+playerId);
+        Event event = eventService.findById(eventId);
+        Player player = playerService.findById(playerId);
+        playerService.toggleWalker(player);
+
+        return "redirect:/events/" + event.getId();
+    }
+
 //    @PostMapping("/events/{eventId}/postMultiScores")
 //    @Transactional
 //    public String postScoresToEvent(@PathVariable("eventId") Long eventId,

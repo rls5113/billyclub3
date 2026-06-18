@@ -9,4 +9,6 @@ public interface PlayerService extends IService<Player, PlayerDto> {
 
     public Player create(User user);
     public void setScoring(Player player, PlayerScoresHolderDto holder);
+    public void toggleWalker(Player player);
+
 }

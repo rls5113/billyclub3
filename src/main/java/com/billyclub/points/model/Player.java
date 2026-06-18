@@ -38,6 +38,9 @@ public class Player {
     private Boolean isWaiting;
     @Value("false")
     private Boolean isWithdrawal;
+    @Value("false")
+    private Boolean isWalker;
+
     private String team;
 
     private List<String> eagles;

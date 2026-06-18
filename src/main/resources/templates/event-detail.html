@@ -16,9 +16,9 @@
             class="form-horizontal"
             role="form">
 
-        <div class="row" style="border: 0px solid green">
+        <div class="row" style="border: 2px solid green">
 
-            <div class="col-md-12" style="border: 0px solid red">
+            <div class="col-md-12" style="border: 2px solid red">
                 <div th:if="${#fields.hasAnyErrors()}">
                     <div class="alert alert-danger">
                         <ul>
@@ -33,20 +33,20 @@
                         </div>
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-sm-5">
+                                <div class="col-sm-4">
                                     <a class="btn btn-sm bg-secondary text-light" th:href="${current}?@{/events/current}:@{/events/past}"
                                        th:text="${current}?'To Current Event List':'To Past Event List'">To Event List</a>
                                     <div th:text="${event.id}" style="font-style: italic"/>
-                                    <div class="mb-3">
+                                    <div class="mb-2">
                                         <label for="course" class="control-label">Course</label>
-                                        <div class="mb-3">
+                                        <div class="mb-2">
                                             <select name="course" id="course" th:field="*{course}" class="form-select" disabled>
                                                 <option th:each="courseOpt : ${courses}"
                                                         th:value="${courseOpt.id}" th:text="${courseOpt.name}"></option>
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="mb-3">
+                                    <div class="mb-2">
                                         <label for="eventDate" class="control-label">Event Date</label>
                                         <input type="text"
                                                id="eventDate"
@@ -57,7 +57,7 @@
                                                style="font-weight: bolder" readonly
                                         />
                                     </div>
-                                    <div class="mb-3">
+                                    <div class="mb-2">
                                         <label for="startTime" class="control-label">Start Time</label>
                                         <input type="text"
                                                id="startTime"
@@ -68,7 +68,7 @@
                                                readonly
                                         />
                                     </div>
-                                    <div class="mb-3">
+                                    <div class="mb-2">
                                         <label for="numOfTimes" class="control-label"># of Tee Times</label>
                                         <input type="text"
                                                id="numOfTimes"
@@ -80,7 +80,7 @@
                                         />
                                     </div>
 
-                                    <div class="mb-3">
+                                    <div class="mb-2">
                                     <div class="mb-1"  th:if="${!#strings.isEmpty(event.customTeamMoney)}">
                                         <label for="customTeamMoney" class="control-label">Custom $ Team</label>
                                         <input type="text"
@@ -104,9 +104,9 @@
                                     </div>
 
 
-                                    <div class="mb-3">
+                                    <div class="mb-2">
                                         <label for="status" class="control-label">Status</label>
-                                        <div class="mb-3">
+                                        <div class="mb-2">
                                             <select name="status" id="status" th:field="*{status}" class="form-control " disabled>
                                                 <option th:each="statusOpt : ${T(com.billyclub.points.model.EventStatus).values()}"
                                                         th:value="${statusOpt.name}" th:text="${statusOpt.name}"></option>
@@ -147,7 +147,7 @@
                                     </div>
                                 </div> <!-- end row -->
 
-                                <div class="col-sm-7 alert alert-info" th:if="${event.status.name().equals('COMPLETED')}">
+                                <div class="col-sm-8 alert alert-info" th:if="${event.status.name().equals('COMPLETED')}">
                                     <table class="col-12 table table-striped table-bordered table-hover table-light"
                                            th:class="${event.status.name().equals('COMPLETED')}? 'col-2 table table-bordered table-hover table-light'">
                                         <thead class="table-header">
@@ -173,7 +173,7 @@
                                         </tbody>
                                     </table>
                                 </div>
-                                <div class="col-sm-7 scatPanel alert alert-info" th:if="${event.status.name().equals('COMPLETED')}">
+                                <div class="col-sm-8 scatPanel alert alert-info" th:if="${event.status.name().equals('COMPLETED')}">
                                     <table class="col-2 table table-bordered table-hover table-light">
                                         <thead class="table-header">
                                         <tr>
@@ -199,8 +199,8 @@
                                         </tbody>
                                     </table>
                                 </div>
-                                <div class="col-sm-7 alert alert-info">
-                                    <table class="col-2 table table-striped table-bordered table-hover table-light">
+                                <div class="col-sm-8 alert alert-info">
+                                    <table class="col-12 table table-striped table-bordered table-hover table-light">
                                         <thead class="table-header">
                                         <tr>
                                             <th>#</th>
@@ -211,6 +211,7 @@
                                             <th th:if="${! (event.status.name().equals('OPEN'))}">Birds</th>
                                             <th th:if="${! (event.status.name().equals('OPEN'))}">Total</th>
                                             <th th:if="${! (event.status.name().equals('OPEN') || event.status.name().equals('COMPLETED'))}">Adjust</th>
+                                            <th>Ride/Walk</th>
                                             <th th:if="${event.status.name().equals('OPEN')}">Time Entered</th>
                                             <th th:if="${! event.status.name().equals('COMPLETED')}">Actions</th>
                                         </tr>
@@ -219,15 +220,25 @@
                                         <tr th:each="player : ${eventPlayers}" class="d-sm-table-row">
 
                                             <td th:text="${playerStat.index +1}+')'"></td>
-                                            <td th:text="${player.name}"><span th:text="${player.id}"></span></td>
+                                            <td class="col-2" th:text="${player.name}"><span th:text="${player.id}"></span></td>
                                             <td th:text="${player.quota}"/>
                                             <td th:if="${! (event.status.name().equals('OPEN'))}" th:text="${player.scoreForEvent}"/>
                                             <td th:if="${! (event.status.name().equals('OPEN'))}" th:text="${player.eagles}"/>
-                                            <td th:if="${! (event.status.name().equals('OPEN'))}" th:text="${player.birdies}"/>
+                                            <td class="col-2" th:if="${! (event.status.name().equals('OPEN'))}" th:text="${player.birdies}"/>
                                             <td th:if="${! (event.status.name().equals('OPEN'))}" th:text="${player.total}"/>
                                             <td th:if="${! (event.status.name().equals('OPEN') || event.status.name().equals('COMPLETED'))}" th:text="${player.adjustment}"/>
-                                            <td th:if="${event.status.name().equals('OPEN')}" th:text="${#temporals.format(player.timeEntered,'MM/dd/yyyy hh:mm (a)')}"/>
-                                            <td th:if="${! (event.status.name().equals('COMPLETED') or event.status.name().equals('CANCELED'))}">
+
+                                            <td class="col-1" th:switch="${player.isWalker}">
+                                                <a th:href="@{/events/{eventId}/toggleWalker/{playerId}(eventId=${event.id}, playerId=${player.id})}"
+                                                   th:if=" ${!event.status.name().equals('COMPLETED')} and ((${loginUser.name == player.name}) or ${#authorization.expression('hasRole(''ROLE_ADMIN'')')})"
+                                                   class="btn btn-warning">
+                                                    <img th:case="true" src="/assets/walker.jpg" width="70%" height="70%" id="walker">
+                                                    <img th:case="false" src="/assets/cart.jpg" width="70%" height="70%" id="cart">
+                                                </a>
+                                            </td>
+
+                                           <td th:if="${event.status.name().equals('OPEN')}" th:text="${#temporals.format(player.timeEntered,'MM/dd/yyyy hh:mm (a)')}"/>
+                                            <td class="col-3" th:if="${! (event.status.name().equals('COMPLETED') or event.status.name().equals('CANCELED'))}">
                                                 <a th:href="@{/events/{eventId}/removeMe/{playerId}(eventId=${event.id}, playerId=${player.id})}"
                                                    th:if=" ${!event.status.name().equals('POSTING')} and ((${event.status.name().equals('OPEN')} and ${loginUser.name == player.name}) or ${#authorization.expression('hasRole(''ROLE_ADMIN'')')})"
                                                    class="btn btn-danger">Delete <i class="fa-solid fa-trash-can"> </i></a>
@@ -246,7 +257,7 @@
                                     </table>
                                 </div>
                                 <br>
-                                <div class="col-sm-7 alert alert-danger" th:if="${waitList.size gt 0} and ${event.status.name().equals('OPEN') || event.status.name().equals('PREPAID')}">
+                                <div class="col-sm-8 alert alert-danger" th:if="${waitList.size gt 0} and ${event.status.name().equals('OPEN') || event.status.name().equals('PREPAID')}">
                                     <table class="col-2 table table-striped table-bordered table-hover table-light">
                                         <thead class="table-header">
                                         <tr>
@@ -299,7 +310,7 @@
     }
     .scatPanel table {
         float: left;
-        width: 50%;
+        width: 70%;
         padding: 5px;
     }
 </style>
@@ -363,7 +374,7 @@
                     required: true
                     , digits: true
                     , min: 1
-                    , max: 7
+                    , max: 13
                 },
                 status: "required"
             },
@@ -379,7 +390,7 @@
                     required: "# Tee Times should not be empty."
                     , digits: "Numbers only, please."
                     , min: "Must be greater than 0."
-                    , max: "Must be value 1 to 7."
+                    , max: "Must be value 1 to 13."
                 } ,
                 status: "Status should not be empty."
             },

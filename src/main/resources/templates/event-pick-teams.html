@@ -46,7 +46,7 @@
      border: black 1px dashed;
  }
  .reset-player {
-    visibility: hidden;
+    /*visibility: hidden;*/
      /*margin: 4px;*/
      /*padding: 4px;*/
      /*font-weight: bold;*/
@@ -114,7 +114,7 @@
                                         <div th:id="p1" class="col-12 drop-player rounded-3">player 1 drop</div>
                                         <div th:id="p2" class="col-12 drop-player rounded-3">player 2 drop</div>
                                     </div>
-                                    <div class="col-2" >
+                                    <div class="col-2" style="visibility:hidden;">
                                         <div th:id="p1b" class="rounded-3">
                                             <a class="btn btn-primary text-light reset-player" th:href="@{#}" >RESET</a>
                                         </div>
@@ -171,6 +171,7 @@
                 snap: '.drop-player',
                 snapMode: 'inner',
                 connectToSortable: '.row',
+                helper: 'clone',
 
                 start: function (event, ui){
                     console.log("started dragging    ui = "+ui.value);
@@ -229,7 +230,7 @@
                     $(this).parent().parent().children().slice(6).val(teamObj.score);
                     console.log(JSON.stringify(teamsModel));
 
-                    $(dragid).hide();
+                    $(dragid).toggle();
 
                 }
             });
@@ -253,13 +254,24 @@
             console.log("reset player CLICKED");
             //get team
             let teamId = $(this).parent().parent().parent().attr('id');
+            let teamIdx = teamId.substring(1) -1;
             // let teamDiv = $(this).parent().parent();
+            console.log('teamIdx: '+teamIdx);
             console.log('teamId: '+teamId);
             //get team
+            let teamObj2 = $('#teams'+teamIdx+'.team');
             let teamObj = $('#'+teamId);
+            let score = teamObj.data('score') ;
+            let team = teamObj.data('team') ;
+            console.log('teamObj2: '+JSON.stringify(teamObj2));
             console.log('teamObj: '+JSON.stringify(teamObj));
+            console.log('teamObj2: '+teamObj2);
+            console.log('teamObj: '+teamObj);
+            console.log('score: '+score);
+            console.log('team: '+team);
+            console.log('teamS: '+JSON.stringify(team));
            // console.log('teamObj.name: '+teamObj.name);
-           // console.log('teamObj.team: '+teamObj.team);
+           console.log('teamObj.team: '+teamObj.team);
            // console.log('teamObj.score: '+teamObj.score);
             // let teamObj = teamsModel[idx];
 
@@ -271,7 +283,7 @@
             //put player back in list
 
             // let teamDiv = $(this).parent().parent();
-            console.log('after  team: '+team);
+            console.log('after  team: '+teamObj);
             // $('.modal-postscore-row').toggle(true);
             // var playerid = $(this).data('player-id');
             // console.log('postscore->  player-id: '+playerid);

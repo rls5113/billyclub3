@@ -21,6 +21,7 @@ public class PlayerDto {
     private Event event;
     private Boolean isWaiting;
     private Boolean isWithdrawal;
+    private Boolean isWalker;
     private Integer scoreForEvent;
     private List<String> eagles;
     private List<String> birdies;

@@ -85,7 +85,7 @@ public class PlayerServiceImpl implements PlayerService {
 
     @Override
     public Player create(User user) {
-        Player player = new Player(null, user.getName(), user.getPoints(), 0, 0, 0, LocalDateTime.now(), Boolean.FALSE, Boolean.FALSE,null,null,null,null);
+        Player player = new Player(null, user.getName(), user.getPoints(), 0, 0, 0, LocalDateTime.now(), Boolean.FALSE, Boolean.FALSE,Boolean.FALSE,null,null,null,null);
         return repo.save(player);
     }
 
@@ -102,6 +102,14 @@ public class PlayerServiceImpl implements PlayerService {
 
         this.save(player);
     }
+
+    @Override
+    public void toggleWalker(Player player) {
+        Boolean isWalker = (player.getIsWalker() == null) ? Boolean.FALSE : player.getIsWalker();
+        player.setIsWalker(!isWalker);
+        this.save(player);
+    }
+
     private int calcAdjustment(int total) {
         int adjustment = 0;
         switch(total){

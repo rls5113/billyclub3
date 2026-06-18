@@ -37,7 +37,7 @@ public class EventDto {
     private LocalTime startTime;
     @Min(message = "Must be greater than 0", value = 1)
 //    @Max(message = "Must be value 1 to 7", value = 7)
-    @Digits(message = "Numbers only, please", integer = 1, fraction = 0)
+    @Digits(message = "Numbers only, please", integer = 2, fraction = 0)
     @NotNull(message = "Number of Tee times should not be empty")
     private Integer numOfTimes;
     private List<Player> players;
