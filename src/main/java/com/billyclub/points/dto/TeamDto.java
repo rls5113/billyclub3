@@ -31,4 +31,5 @@ public class TeamDto {
     @Size(min = 2)
     List<String> team;
    Integer score;
+
 }

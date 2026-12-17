@@ -31,11 +31,11 @@ public class CoverallDto {
     private Long id;
 
     @DateTimeFormat(pattern = "MM/dd/yyyy")
-    @Temporal(TemporalType.DATE)
+//    @Temporal(TemporalType.DATE)
     @NotNull(message = "Start Date should not be empty")
     private LocalDate startdate;
     @DateTimeFormat(pattern = "MM/dd/yyyy")
-    @Temporal(TemporalType.DATE)
+//    @Temporal(TemporalType.DATE)
     private LocalDate enddate;
     private List<CoverallPlayer> players;
     private CoverallStatus status;

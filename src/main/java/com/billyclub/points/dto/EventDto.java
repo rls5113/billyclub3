@@ -27,12 +27,12 @@ public class EventDto {
     private Long id;
 
     @DateTimeFormat(pattern = "MM/dd/yyyy")
-    @Temporal(TemporalType.DATE)
+//    @Temporal(TemporalType.DATE)
     @NotNull(message = "Event Date should not be empty")
 //    @FutureOrPresent(message="Event Date cannot be in the past")
     private LocalDate eventDate;
     @DateTimeFormat(pattern = "hh:mm a")
-    @Temporal(TemporalType.TIME)
+//    @Temporal(TemporalType.TIME)
     @NotNull(message = "Start Time should not be empty")
     private LocalTime startTime;
     @Min(message = "Must be greater than 0", value = 1)

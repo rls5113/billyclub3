@@ -211,7 +211,6 @@
                                             <th th:if="${! (event.status.name().equals('OPEN'))}">Birds</th>
                                             <th th:if="${! (event.status.name().equals('OPEN'))}">Total</th>
                                             <th th:if="${! (event.status.name().equals('OPEN') || event.status.name().equals('COMPLETED'))}">Adjust</th>
-                                            <th>Ride/Walk</th>
                                             <th th:if="${event.status.name().equals('OPEN')}">Time Entered</th>
                                             <th th:if="${! event.status.name().equals('COMPLETED')}">Actions</th>
                                         </tr>
@@ -228,15 +227,7 @@
                                             <td th:if="${! (event.status.name().equals('OPEN'))}" th:text="${player.total}"/>
                                             <td th:if="${! (event.status.name().equals('OPEN') || event.status.name().equals('COMPLETED'))}" th:text="${player.adjustment}"/>
 
-                                            <td class="col-1" th:switch="${player.isWalker}">
-                                                <a th:href="@{/events/{eventId}/toggleWalker/{playerId}(eventId=${event.id}, playerId=${player.id})}"
-                                                   th:if=" ${!event.status.name().equals('COMPLETED')} and ((${loginUser.name == player.name}) or ${#authorization.expression('hasRole(''ROLE_ADMIN'')')})"
-                                                   class="btn btn-warning">
-                                                    <img th:case="true" src="/assets/walker.jpg" width="70%" height="70%" id="walker">
-                                                    <img th:case="false" src="/assets/cart.jpg" width="70%" height="70%" id="cart">
-                                                </a>
-                                            </td>
-
+                                            
                                            <td th:if="${event.status.name().equals('OPEN')}" th:text="${#temporals.format(player.timeEntered,'MM/dd/yyyy hh:mm (a)')}"/>
                                             <td class="col-3" th:if="${! (event.status.name().equals('COMPLETED') or event.status.name().equals('CANCELED'))}">
                                                 <a th:href="@{/events/{eventId}/removeMe/{playerId}(eventId=${event.id}, playerId=${player.id})}"

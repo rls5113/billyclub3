@@ -55,6 +55,12 @@ public class ThymeleafController {
     }
     @GetMapping("/events/past")
     public String listPastEvents(Model model) {
+        int currentYear = java.time.Year.now().getValue();
+        List<Integer> years = java.util.stream.IntStream.rangeClosed(currentYear - 5, currentYear)
+                .boxed().toList();
+        model.addAttribute("years",years);
+        model.addAttribute("currentYear",currentYear);
+
         List<EventDto> events = eventService.findPastEvents();
         model.addAttribute("events", events);
         model.addAttribute("current", false);

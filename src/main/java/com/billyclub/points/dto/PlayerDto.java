@@ -28,5 +28,6 @@ public class PlayerDto {
     private String team;
     private Integer total;
     private Integer adjustment;
+    private String dropId;
 
 }

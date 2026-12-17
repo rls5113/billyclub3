@@ -30,19 +30,19 @@
  /*    background-color: #d1ffbd;*/
  /*}*/
  .dragging {
-     background-color: #fef983;
+     background-color: #fef983; /*yellowish */
  }
  .reverted {
-     background-color: #ffb8cd;
+     background-color: #ffb8cd; /*  pink */
  }
  .dropped {
-     background-color: #207431;
+     background-color: #207431; /*money green */
  }
  .drop-player {
      margin: 4px;
      padding: 4px;
      font-weight: bold;
-     background-color: #ffffff;
+     background-color: #ffffff; /* white */
      border: black 1px dashed;
  }
  .reset-player {
@@ -57,7 +57,7 @@
      margin: 10px;
      padding: 10px;
      font-weight: bold;
-     background-color: #aaaaaa;
+     background-color: #aaaaaa; /* gray */
      height: 101px;
  }
  .team-total {
@@ -98,7 +98,7 @@
                                 <div th:attr=" data-total=${player.total}"
                                      th:id="${#ids.seq('player')}"
                                      class="drag-player rounded-3 ui-widget-content btn btn-danger"
-                                     th:text="${player.name} + '   ( '+ ${player.total}+' ) '">
+                                     th:text="${player.name} + '   ( '+ ${player.total}+' )'">
                                 </div>
 
                             </div>
@@ -111,14 +111,14 @@
                                         <img th:src="@{'/assets/'+${cards[teamStat.index]}}" height="80px" />
                                     </div>
                                     <div class="col-5" >
-                                        <div th:id="p1" class="col-12 drop-player rounded-3">player 1 drop</div>
-                                        <div th:id="p2" class="col-12 drop-player rounded-3">player 2 drop</div>
+                                        <div th:id="${#ids.seq('a')}" class="col-12 drop-player rounded-3">player 1 drop</div>
+                                        <div th:id="${#ids.seq('b')}" class="col-12 drop-player rounded-3">player 2 drop</div>
                                     </div>
-                                    <div class="col-2" style="visibility:hidden;">
-                                        <div th:id="p1b" class="rounded-3">
+                                    <div class="col-2">
+                                        <div th:id="${#ids.seq('ba')}" class="rounded-3" style="visibility:hidden;">
                                             <a class="btn btn-primary text-light reset-player" th:href="@{#}" >RESET</a>
                                         </div>
-                                        <div th:id="p2b" class="rounded-3">
+                                        <div th:id="${#ids.seq('bb')}" class="rounded-3" style="visibility:hidden;">
                                             <a class="btn btn-primary text-light reset-player" th:href="@{#}" >RESET</a>
                                         </div>
                                     </div>
@@ -147,154 +147,13 @@
 <!--</div>-->
 <script th:inline = 'javascript'>
 
-    $(document).ready(function() {
-
-        // class TeamDto {
-        //     constructor(name, team, score) {
-        //         this.name = name;
-        //         this.team = team;
-        //         this.score = score;
-        //     }
-        // }
-
-        $( function() {
-
-            let dragged = null;
-            /*<![CDATA[*/
-            let teamsModel = [[${wrapper.teams}]];
-            /*]]>*/
-
-            $( ".drag-player" ).draggable({
-                cursor: 'move',
-                revert: 'invalid',
-                revertDuration: 200,
-                snap: '.drop-player',
-                snapMode: 'inner',
-                connectToSortable: '.row',
-                helper: 'clone',
-
-                start: function (event, ui){
-                    console.log("started dragging    ui = "+ui.value);
-                    $(this).addClass('dragging');
-                    dragged = $(this);
-
-                },
-                // drag: function (event, ui){
-                //     // alert("i am started    ui = "+ui.value);
-                //     $(this).addClass('dragging');
-                //
-                // },
-                stop: function (event, ui){
-                    $(this).toggleClass('dropped',400,'dragging');
-                    // $(this).addClass('dropped');
-                }
-            });
-
-            $( ".drop-player" ).droppable({
-                accept: ".drag-player",
-                drop: function( event, ui ) {
-                    ui.draggable.css('background-color','#9ecba7');
-                    $(this).css('background-color','#9ecba7');
-                    let dragid = '#'+ui.draggable.attr('id');
-                    let playerText = ui.draggable.html();
-                    $(this).html(playerText);
-                    let dropid = event.target.id;
-                    console.log("dragid: "+dragid);
-                    console.log("playerText: "+playerText);
-                    console.log("dropid: "+dropid);
-                    // debugger;
-                    var playertotal = ui.draggable.data('total');
-                    let team = '#'+$(this).parent().parent().attr('id');
-                    // let teamDiv = $(this).parent().parent();
-                    console.log('team: '+team);
-                    let idx = team.substring(2) -1;
-                    let teamObj = teamsModel[idx];
-
-                    console.log('idx: '+idx);
-                    // console.log('idx1: '+idx1);
-                    // console.log('teamObj: '+teamObj);
-                    // console.log('teamDiv: '+teamDiv);
-                    let teamscore = $(this).parent().parent().data('score');
-
-                    $(this).parent().parent().data('score', playertotal + teamscore);
-                    // $(this).parent().parent().attr('data-score', playertotal + teamscore);
-                    $(this).parent().parent().children().slice(3).html(playertotal + teamscore);
-
-
-                    console.log('model obj: '+ JSON.stringify(teamObj));
-                    teamObj.score = playertotal + teamscore;
-                    teamObj.team.push(playerText);
-                    console.log('model obj: '+ JSON.stringify(teamObj));
-                    $(this).parent().parent().children().slice(4).val(teamObj.name);
-                    $(this).parent().parent().children().slice(5).val(teamObj.team);
-                    $(this).parent().parent().children().slice(6).val(teamObj.score);
-                    console.log(JSON.stringify(teamsModel));
-
-                    $(dragid).toggle();
-
-                }
-            });
-        });
-
-        $("#event-pickteams-form").validate(
-            {
-                rules: {
-                    teams: {required: true}
-                },
-                messages: {
-                    teams: {required: "Team should not be empty."}
-                },
-                submitHandler: function (form) {
-                    // return false;
-                    form.submit();
-                }
-            });
-        $(document).on("click",".reset-player", function(){
-
-            console.log("reset player CLICKED");
-            //get team
-            let teamId = $(this).parent().parent().parent().attr('id');
-            let teamIdx = teamId.substring(1) -1;
-            // let teamDiv = $(this).parent().parent();
-            console.log('teamIdx: '+teamIdx);
-            console.log('teamId: '+teamId);
-            //get team
-            let teamObj2 = $('#teams'+teamIdx+'.team');
-            let teamObj = $('#'+teamId);
-            let score = teamObj.data('score') ;
-            let team = teamObj.data('team') ;
-            console.log('teamObj2: '+JSON.stringify(teamObj2));
-            console.log('teamObj: '+JSON.stringify(teamObj));
-            console.log('teamObj2: '+teamObj2);
-            console.log('teamObj: '+teamObj);
-            console.log('score: '+score);
-            console.log('team: '+team);
-            console.log('teamS: '+JSON.stringify(team));
-           // console.log('teamObj.name: '+teamObj.name);
-           console.log('teamObj.team: '+teamObj.team);
-           // console.log('teamObj.score: '+teamObj.score);
-            // let teamObj = teamsModel[idx];
-
-            //get player
-            let player = $(this).parent().parent().data('player');
-            //remove player from team obj
-            //remove player score from team total
-            //change classes; remove dropped and add draggable
-            //put player back in list
-
-            // let teamDiv = $(this).parent().parent();
-            console.log('after  team: '+teamObj);
-            // $('.modal-postscore-row').toggle(true);
-            // var playerid = $(this).data('player-id');
-            // console.log('postscore->  player-id: '+playerid);
-            // $('.modal-postscore-row form')
-            //     .filter(':not(form[action$='+playerid+'])')
-            //     .parent().toggle(false);
-        });
-
-    });
+    /*<![CDATA[*/
+    let teamsModel = [[${wrapper.teams}]]
+    /*]]>*/
 
 
 
 </script>
+<script th:src="@{/js/pickteams.js}"></script>
+
 </body>

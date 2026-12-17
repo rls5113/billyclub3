@@ -29,10 +29,10 @@ public class Coverall {
 
     @DateTimeFormat(pattern = "MM/dd/yyyy")
     @NotNull
-    @Temporal(TemporalType.DATE)
+//    @Temporal(TemporalType.DATE)
     private LocalDate startdate;
     @DateTimeFormat(pattern = "MM/dd/yyyy")
-    @Temporal(TemporalType.DATE)
+//    @Temporal(TemporalType.DATE)
     private LocalDate enddate;
     private double money;
     private CoverallStatus status;

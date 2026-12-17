@@ -10,7 +10,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+
 
 @Configuration
 @EnableWebSecurity
@@ -26,7 +27,7 @@ public class SpringSecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.csrf().disable()
+        http.csrf((csrf)->csrf.disable())
                 .authorizeHttpRequests((authorize) ->
                         authorize.requestMatchers("/rgister/**","/dont-forget",
                                         "/console/**","/login/**","/js/**","/css/**",
@@ -47,11 +48,11 @@ public class SpringSecurityConfig {
                                 .permitAll()
                 ).logout(
                         logout -> logout
-                                .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
+                                .logoutRequestMatcher(PathPatternRequestMatcher.withDefaults().matcher("/logout"))
                                 .permitAll()
                 );
         //enables h2 console frames for viewing
-        http.headers().frameOptions().disable();
+        http.headers((headers) -> headers.frameOptions((frameOptions) -> frameOptions.disable()));
 //        http.requiresChannel((channel)-> channel.anyRequest().requiresSecure());
         return http.build();
     }

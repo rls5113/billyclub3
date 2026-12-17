@@ -13,6 +13,6 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     List<Event> findEventsByEventDateGreaterThanEqual(@Param("CURRENT_DATE") LocalDate CURRENT_DATE);
     @Query("select e from Event e where e.eventDate < :CURRENT_DATE")
     List<Event> findEventsPast(@Param("CURRENT_DATE") LocalDate CURRENT_DATE);
-    @Query("select e from Event e inner join Player p where p.event.id = e.id and p.name = :name and e.eventDate >= :eventDate and e.status in(0,7)")
+    @Query("select e from Event e inner join Player p on p.event.id = e.id where p.name = :name and e.eventDate >= :eventDate and e.status in(EventStatus.OPEN,EventStatus.PREPAID)")
     List<Event> findFutureEventsWithPlayerName(@Param("eventDate") LocalDate eventDate, @Param("name") String name);
 }

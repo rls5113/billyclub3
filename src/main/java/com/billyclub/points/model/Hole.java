@@ -31,7 +31,7 @@ public class Hole {
 
     @DateTimeFormat(pattern = "MM/dd/yyyy")
     @NotNull
-    @Temporal(TemporalType.DATE)
+//    @Temporal(TemporalType.DATE)
     private LocalDate date;
 
     @JsonBackReference
